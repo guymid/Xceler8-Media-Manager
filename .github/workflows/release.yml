@@ -1,0 +1,39 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      GODOT_VERSION: 4.7-stable   # match your editor version exactly
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot and export templates
+        shell: pwsh
+        run: |
+          $base = "https://github.com/godotengine/godot-builds/releases/download/$env:GODOT_VERSION"
+          Invoke-WebRequest "$base/Godot_v$($env:GODOT_VERSION)_win64.exe.zip" -OutFile godot.zip
+          Expand-Archive godot.zip -DestinationPath godot
+          Invoke-WebRequest "$base/Godot_v$($env:GODOT_VERSION)_export_templates.tpz" -OutFile templates.zip
+          Expand-Archive templates.zip -DestinationPath tpl
+          $dest = "$env:APPDATA\Godot\export_templates\$($env:GODOT_VERSION -replace '-', '.')"
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          Move-Item tpl\templates\* $dest
+
+      - name: Export
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build | Out-Null
+          $godot = (Get-ChildItem godot -Recurse -Filter *_console.exe)[0].FullName
+          & $godot --headless --import
+          & $godot --headless --export-release "Windows Desktop" "build/Xceler8-Media-Manager.exe"
+          if (-not (Test-Path build/Xceler8-Media-Manager.exe)) { exit 1 }
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: build/Xceler8-Media-Manager.exe
+          generate_release_notes: true
