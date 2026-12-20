@@ -1,0 +1,37 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Xceler8 Media Manager"
+run/main_scene="res://scenes/main.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Xceler8 Media Manager"
+config/features=PackedStringArray("4.7", "Mobile")
+run/low_processor_mode=true
+boot_splash/bg_color=Color(0.07, 0.078, 0.11, 1)
+boot_splash/show_image=false
+config/icon="res://icons/logo.svg"
+
+[display]
+
+window/size/viewport_width=1400
+window/size/viewport_height=880
+window/size/mode=2
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"
+anti_aliasing/quality/msaa_2d=2
