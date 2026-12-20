@@ -8,7 +8,7 @@ jobs:
   build:
     runs-on: windows-latest
     env:
-      GODOT_VERSION: 4.7-stable   # match your editor version exactly
+      GODOT_VERSION: 4.7.2-stable   # match your editor version exactly
     steps:
       - uses: actions/checkout@v4
 
